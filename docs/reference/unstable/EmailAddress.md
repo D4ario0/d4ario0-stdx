@@ -1,0 +1,45 @@
+# EmailAddress (/d4ario0-stdx/docs/reference/unstable/EmailAddress)
+
+<Callout type="warn" title="Unstable">
+Not covered by semver: any release may change or remove this module.
+</Callout>
+
+Parse and format mailbox addresses: `ada@example.com`, `Ada Lovelace <ada@example.com>` or
+`{ email, name }`. Parsing trims, lowercases the domain and keeps the local part as written.
+
+This is the subset providers accept, not all of RFC 5322: a dot-atom local part (non-ASCII
+allowed, for SMTPUTF8), an ASCII domain checked by `Host.parseDomain` (convert IDNs to punycode
+first), no quoted local parts, comments, groups or domain literals. Display names may be quoted
+(`"Lovelace, Ada" <ada@example.com>`) and may not contain control characters.
+
+## Import [#import]
+
+```ts
+import { EmailAddress } from "@d4ario0/stdx/Unstable";
+```
+
+## Example [#example]
+
+```ts twoslash
+import { EmailAddress } from "@d4ario0/stdx/Unstable";
+
+const ada = EmailAddress.parse("Ada Lovelace <ada@Example.COM>"); // Ok({ email: "ada@example.com", name: "Ada Lovelace" })
+ada.map(EmailAddress.format); // Ok("Ada Lovelace <ada@example.com>")
+EmailAddress.format({ email: "ada@example.com", name: "Lovelace, Ada" }); // "\"Lovelace, Ada\" <ada@example.com>"
+```
+
+## Interfaces [#interfaces]
+
+### `EmailAddress` [#emailaddress]
+
+```ts
+interface EmailAddress
+```
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `readonly email` | `string` |  |
+| `readonly name?` | `string \| undefined` |  |
+
+A parsed mailbox. `name` is absent when the input had none or an empty one.
+Parse and format mailbox addresses.

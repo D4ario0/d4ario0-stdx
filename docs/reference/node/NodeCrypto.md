@@ -1,0 +1,102 @@
+# NodeCrypto (/d4ario0-stdx/docs/reference/node/NodeCrypto)
+
+Hash data, authenticate messages, derive keys, encrypt and sign with `node:crypto`. Operations are
+synchronous and include algorithms Web Crypto lacks (SHA-3, MD5, scrypt, ChaCha20-Poly1305) and
+the legacy RSA-SHA1 and OAEP-SHA1 that older systems require. For certificates and keystores use
+`@d4ario0/pki/Runtime/Node`.
+
+Cloudflare Workers may support only some of these APIs. Use `Crypto` from `@d4ario0/stdx` for
+portable operations.
+
+Fallible operations return a `Result` with a `CryptoError`. Text is UTF-8. Binary results are
+plain `Uint8Array`s.
+
+## Import [#import]
+
+```ts
+import { NodeCrypto } from "@d4ario0/stdx/Runtime/Node";
+```
+
+## Example [#example]
+
+```ts twoslash
+import { Hex } from "@d4ario0/stdx";
+import { NodeCrypto } from "@d4ario0/stdx/Runtime/Node";
+
+const hex = NodeCrypto.Hash.digest("SHA-256", "abc").map(Hex.encode);
+```
+
+## Functions [#functions]
+
+### `isCryptoError` [#iscryptoerror]
+
+```ts
+function isCryptoError(v: unknown): v is CryptoError
+```
+
+Check for a Modus crypto error.
+
+## Classes [#classes]
+
+### `CryptoError` [#cryptoerror]
+
+```ts
+class CryptoError extends TaggedError("Crypto.CryptoError")<{
+  operation: string;
+  message: string;
+  /** The category, when this library detected the failure itself. Provider failures are classified from `cause`. */
+  kind?: Reason;
+  cause?: unknown;
+}>
+new (props: { operation: string; message: string; kind?: Reason; cause?: unknown; })
+```
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `_tag` | `"Crypto.CryptoError"` | The discriminant for `match`. |
+| `message` | `string` | A description of the failure. |
+| `reason` | `{ readonly _tag: Reason; }` | The stable category of this failure. Provider exceptions are classified by name, never by message. |
+| `operation` | `string` |  |
+| `kind?` | `Reason \| undefined` | The category, when this library detected the failure itself. Provider failures are classified from `cause`. |
+| `kind?` | `Reason \| undefined` | The category, when this library detected the failure itself. Provider failures are classified from `cause`. |
+| `cause?` | `unknown` |  |
+
+A failed operation, including its original exception when available.
+
+## Constants [#constants]
+
+### `Hash` [#hash]
+
+```ts
+export Hash
+```
+
+### `Mac` [#mac]
+
+```ts
+export Mac
+```
+
+### `Kdf` [#kdf]
+
+```ts
+export Kdf
+```
+
+### `Cipher` [#cipher]
+
+```ts
+export Cipher
+```
+
+### `Rsa` [#rsa]
+
+```ts
+export Rsa
+```
+
+### `SecureRandom` [#securerandom]
+
+```ts
+export SecureRandom
+```

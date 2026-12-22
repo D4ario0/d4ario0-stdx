@@ -1,0 +1,72 @@
+# Caching and Storage Ports (/d4ario0-stdx/docs/caching-and-storage)
+
+<Callout type="warn" title="Unstable">
+These modules live in `@d4ario0/stdx/Unstable`. Any release may change or remove them.
+</Callout>
+
+`@d4ario0/stdx/Unstable` defines interfaces for storage backends and caching helpers that work with any of them.
+
+## Write an adapter [#write-an-adapter]
+
+`KeyValueStore.make(tag, callbacks)` builds a store from callbacks. `get`, `set`, `delete` and `listKeys` are required. `take` (read and remove) and `setIfAbsent` are optional, and the store has those methods only when you pass them:
+
+```ts twoslash
+import { KeyValueStore } from "@d4ario0/stdx/Unstable";
+
+declare const kv: {
+  get(key: string): Promise<string | null>;
+  put(key: string, value: string, options: { expirationTtl?: number }): Promise<void>;
+  delete(key: string): Promise<void>;
+  list(): Promise<{ keys: { name: string }[] }>;
+};
+
+const sessions = KeyValueStore.make("SessionsKV", {
+  get: key => kv.get(key),
+  set: async (key, value, ttl) => {
+    await kv.put(key, value, ttl === undefined ? {} : { expirationTtl: ttl });
+  },
+  delete: key => kv.delete(key),
+  listKeys: async () => (await kv.list()).keys.map(entry => entry.name),
+});
+```
+
+`BlobStorage.make(tag, callbacks)` follows the same pattern. `MemoryAdapter`, `MemoryBlobAdapter` and `MemoryRateLimitAdapter` cover tests and single-process servers.
+
+## Cache a loader [#cache-a-loader]
+
+`defineKey` builds a key family with a value type and default TTL. Each segment is percent-encoded, so `"a:b"` cannot collide with `["a", "b"]`. `cacheAside` returns the cached value or runs the loader and stores its result:
+
+```ts twoslash
+import { cacheAside, defineKey, KeyValueStore, MemoryAdapter } from "@d4ario0/stdx/Unstable";
+
+const profile = defineKey<[userId: string], { name: string }>({ namespace: "user", name: "profile", ttlSeconds: 300 });
+const store = KeyValueStore.make("Profiles", MemoryAdapter());
+
+const result = await cacheAside(store, profile("42"), async () => ({ name: "Ada" }));
+if (result.ok) console.log(result.value.name); // "Ada"
+else console.error(result.error._tag);
+```
+
+Concurrent misses each run the loader. A failed write still returns the loaded value.
+
+## Rate limit a key [#rate-limit-a-key]
+
+`RateLimiter.make(tag, { limit, windowSeconds, allow })` asks your `allow(key, cost)` callback whether a call may proceed. `limiter.allow(key, { cost })` returns a `Result` holding `true` or `false`:
+
+```ts twoslash
+import { RateLimiter } from "@d4ario0/stdx/Unstable";
+
+declare const userId: string;
+
+const search = RateLimiter.make("Search", {
+  limit: 100,
+  windowSeconds: 60,
+  allow: async (key, cost) => key.length > 0 && cost > 0,
+});
+const allowed = await search.allow(`user:${userId}`, { cost: 10 });
+if (allowed.ok && !allowed.value) console.warn("Rate limit exceeded");
+```
+
+## Reference [#reference]
+
+[`KeyValueStore`](/d4ario0-stdx/docs/reference/unstable/KeyValueStore), [`BlobStorage`](/d4ario0-stdx/docs/reference/unstable/BlobStorage), [`CacheAside`](/d4ario0-stdx/docs/reference/unstable/CacheAside), [`Key`](/d4ario0-stdx/docs/reference/unstable/Key), [`TypedCache`](/d4ario0-stdx/docs/reference/unstable/TypedCache), [`RateLimiter`](/d4ario0-stdx/docs/reference/unstable/RateLimiter), [`MemoryAdapter`](/d4ario0-stdx/docs/reference/unstable/MemoryAdapter)

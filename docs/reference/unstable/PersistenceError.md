@@ -1,0 +1,202 @@
+# PersistenceError (/d4ario0-stdx/docs/reference/unstable/PersistenceError)
+
+<Callout type="warn" title="Unstable">
+Not covered by semver: any release may change or remove this module.
+</Callout>
+
+The errors of the storage and caching modules, each a tagged class with a `Persistence.` tag:
+
+- `CacheStoreError`: a store adapter threw or rejected; `cause` holds the original exception.
+- `CacheLoadError`: the `load` callback of `cacheAside` threw or rejected; nothing was cached.
+- `CacheDecodeError`: a stored entry could not be decoded (wrong envelope version, legacy format or invalid JSON).
+- `DuplicateKeyError`: a key template was registered twice in one `KeyRegistry`.
+- `NotPresentError`: `KeyValueStore.get` or `take` found no value for the key.
+- `InvalidTtlError`: a `ttl` or `expiresIn` that is not a whole number of seconds.
+- `InvalidCostError`: a `RateLimiter` `cost` that is not a positive integer.
+
+`isPersistenceError` tells them from errors your own callbacks produce.
+
+## Import [#import]
+
+```ts
+import { PersistenceError } from "@d4ario0/stdx/Unstable";
+```
+
+## Example [#example]
+
+```ts twoslash
+import { cacheAside, KeyValueStore, MemoryAdapter, isPersistenceError } from "@d4ario0/stdx/Unstable";
+
+const store = KeyValueStore.make("Greetings", MemoryAdapter());
+const result = await cacheAside(store, "greeting", async () => "hi");
+if (!result.ok && isPersistenceError(result.error)) console.log(result.error._tag);
+```
+
+## Functions [#functions]
+
+### `isPersistenceError` [#ispersistenceerror]
+
+```ts
+function isPersistenceError(value: unknown): value is PersistenceError
+```
+
+Narrow an unknown value to a package error without inspecting its message.
+
+## Classes [#classes]
+
+### `CacheStoreError` [#cachestoreerror]
+
+```ts
+class CacheStoreError extends TaggedError("Persistence.CacheStoreError")<{
+  operation: "get" | "set" | "delete";
+  key: string;
+  message: string;
+  cause: unknown;
+}>
+new (props: { operation: "get" | "set" | "delete"; key: string; message: string; cause: unknown; })
+```
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `_tag` | `"Persistence.CacheStoreError"` | The discriminant for `match`. |
+| `message` | `string` | A description of the failure. |
+| `operation` | `"get" \| "delete" \| "set"` |  |
+| `key` | `string` |  |
+| `cause` | `unknown` |  |
+
+A store adapter threw or rejected. `cause` holds the original exception.
+
+### `CacheLoadError` [#cacheloaderror]
+
+```ts
+class CacheLoadError extends TaggedError("Persistence.CacheLoadError")<{
+  key: string;
+  message: string;
+  cause: unknown;
+}>
+new (props: { key: string; message: string; cause: unknown; })
+```
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `_tag` | `"Persistence.CacheLoadError"` | The discriminant for `match`. |
+| `message` | `string` | A description of the failure. |
+| `key` | `string` |  |
+| `cause` | `unknown` |  |
+
+The `load` callback passed to `cacheAside` threw or rejected. Nothing was cached.
+
+### `CacheDecodeError` [#cachedecodeerror]
+
+```ts
+class CacheDecodeError extends TaggedError("Persistence.CacheDecodeError")<{
+  message: string;
+  cause?: unknown;
+}>
+new (props: { message: string; cause?: unknown; })
+```
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `_tag` | `"Persistence.CacheDecodeError"` | The discriminant for `match`. |
+| `message` | `string` | A description of the failure. |
+| `cause?` | `unknown` |  |
+
+A stored entry could not be decoded: wrong envelope version, legacy format or invalid JSON.
+`cacheAside` treats this as a miss rather than a failure.
+
+### `DuplicateKeyError` [#duplicatekeyerror]
+
+```ts
+class DuplicateKeyError extends TaggedError("Persistence.DuplicateKeyError")<{
+  template: string;
+  message: string;
+}>
+new (props: { template: string; message: string; })
+```
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `_tag` | `"Persistence.DuplicateKeyError"` | The discriminant for `match`. |
+| `message` | `string` | A description of the failure. |
+| `template` | `string` |  |
+
+A key template (`namespace:name`) was registered twice in the same `KeyRegistry`.
+
+### `NotPresentError` [#notpresenterror]
+
+```ts
+class NotPresentError extends TaggedError("Persistence.NotPresentError")<{
+  message: string;
+  cause?: unknown;
+}>
+new (props: { message: string; cause?: unknown; })
+```
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `_tag` | `"Persistence.NotPresentError"` | The discriminant for `match`. |
+| `message` | `string` | A description of the failure. |
+| `cause?` | `unknown` |  |
+
+`KeyValueStore.get` or `take` found no value for the key.
+
+### `InvalidTtlError` [#invalidttlerror]
+
+```ts
+class InvalidTtlError extends TaggedError("Persistence.InvalidTtlError")<{
+  message: string;
+  cause?: unknown;
+}>
+new (props: { message: string; cause?: unknown; })
+```
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `_tag` | `"Persistence.InvalidTtlError"` | The discriminant for `match`. |
+| `message` | `string` | A description of the failure. |
+| `cause?` | `unknown` |  |
+
+A `ttl` or `expiresIn` is not a whole number of seconds: `KeyValueStore.set` and `setIfAbsent` need an
+integer, and `BlobStorage.uploadUrl` and `downloadUrl` need a positive integer.
+
+### `InvalidCostError` [#invalidcosterror]
+
+```ts
+class InvalidCostError extends TaggedError("Persistence.InvalidCostError")<{
+  message: string;
+  cause?: unknown;
+}>
+new (props: { message: string; cause?: unknown; })
+```
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `_tag` | `"Persistence.InvalidCostError"` | The discriminant for `match`. |
+| `message` | `string` | A description of the failure. |
+| `cause?` | `unknown` |  |
+
+The `cost` passed to `RateLimiter.allow` is not a positive integer.
+
+## Types [#types]
+
+### `PersistenceError` [#persistenceerror]
+
+```ts
+type PersistenceError = InstanceType<(typeof constructors)[number]>;
+```
+
+Resolves to:
+
+```ts
+type PersistenceError =
+  | InvalidCostError
+  | InvalidTtlError
+  | NotPresentError
+  | CacheStoreError
+  | CacheLoadError
+  | CacheDecodeError
+  | DuplicateKeyError;
+```
+
+Errors defined by this package.

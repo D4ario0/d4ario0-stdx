@@ -1,0 +1,201 @@
+# Docs
+
+- [@d4ario0/stdx](/d4ario0-stdx/docs.md): A TypeScript standard library where failures are values, with encodings, Web Crypto, HTTP, logging and async primitives for every JavaScript runtime.
+- [Philosophy](/d4ario0-stdx/docs/philosophy.md): Why @d4ario0/stdx exists, what it sets out to do, and what it deliberately leaves out.
+- [Quick Start](/d4ario0-stdx/docs/quick-start.md): Install @d4ario0/stdx and meet the Result type through three styles - Go-like checks, Rust-like chains and generators.
+
+- **Core**
+- [Errors as Values](/d4ario0-stdx/docs/errors-as-values.md): Return expected failures as Result values, give them typed names, and decide what they mean where the function is called.
+- [Composing Steps](/d4ario0-stdx/docs/composing-steps.md): Write several fallible steps in order with Result.fn and yield*, including async steps that return AsyncResult.
+- [Narrowing and Matching](/d4ario0-stdx/docs/narrowing-and-matching.md): Check which case a Result holds, fold both cases into one value, and handle each error type separately.
+- [Validating Input](/d4ario0-stdx/docs/validating-input.md): Check unknown data against any Standard Schema validator and get a Result.
+- [Holding State](/d4ario0-stdx/docs/holding-state.md): Share a value, subscribe to changes and derive read-only views with Ref.
+- [Creating a Service](/d4ario0-stdx/docs/services.md): Group related operations behind explicit dependencies with Service.
+- Core reference
+  - [Equals](/d4ario0-stdx/docs/reference/core/Equals.md): Compare values structurally.
+  - [Function](/d4ario0-stdx/docs/reference/core/Function.md): Compose synchronous steps.
+  - [Hash](/d4ario0-stdx/docs/reference/core/Hash.md): Structural hashing for values you compare with `Equals`.
+  - [Ref](/d4ario0-stdx/docs/reference/core/Ref.md): Read, update and subscribe to mutable cells or derive read-only views.
+  - [Result](/d4ario0-stdx/docs/reference/core/Result.md): Represent success and expected failure as values, combine results and recover from errors.
+  - [Schema](/d4ario0-stdx/docs/reference/core/Schema.md): Validate unknown input with any Standard Schema v1 validator (Zod, Valibot, ArkType and others) and get a `Result` instead of a thrown error or a library-specific report.
+  - [Service](/d4ario0-stdx/docs/reference/core/Service.md): Group related operations behind explicit dependencies.
+  - [Thunk](/d4ario0-stdx/docs/reference/core/Thunk.md): Build named thunks that run their initializer on the first call and return the same value afterwards.
+- Data classes reference
+  - [Class](/d4ario0-stdx/docs/reference/data/Class.md): Value-equal data classes.
+  - [TaggedClass](/d4ario0-stdx/docs/reference/data/TaggedClass.md): Data classes with a literal `_tag` and exhaustive matching, for modelling a value that is one of several variants.
+  - [TaggedEnum](/d4ario0-stdx/docs/reference/data/TaggedEnum.md): Declare a tagged union once and get a constructor per variant, a type guard and exhaustive matching.
+  - [TaggedErrors](/d4ario0-stdx/docs/reference/data/TaggedErrors.md): Native errors with readonly payloads (`DataError`) and literal tags (`TaggedError`).
+
+- **Encoding**
+- [Encoding Bytes and Text](/d4ario0-stdx/docs/encoding-bytes.md): Convert between text, bytes, hex and Base64 with typed decode failures.
+- [Data Formats at a Glance](/d4ario0-stdx/docs/tabular-and-config-formats.md): Pick the module for CSV, JSON, TOML, YAML, XML and PNG, and see how each reports failure.
+- [Reading and Writing CSV](/d4ario0-stdx/docs/csv.md): Parse CSV with headers and custom delimiters, stream large files, and write selected columns.
+- [Reading and Writing XML](/d4ario0-stdx/docs/xml.md): Decode XML with a schema, read it as a tree, process huge files record by record and write canonical output.
+- Encoding reference
+  - [Base64](/d4ario0-stdx/docs/reference/encoding/Base64.md): Encode text or bytes and decode standard or URL-safe Base64 (RFC 4648).
+  - [Csv](/d4ario0-stdx/docs/reference/encoding/Csv.md): Read and write CSV as a whole string or a stream of text or UTF-8 chunks.
+  - [EncodingError](/d4ario0-stdx/docs/reference/encoding/EncodingError.md): The error types of the text-format codecs, in one place, with `isEncodingError` to tell a codec failure from a schema or I/O error.
+  - [Hex](/d4ario0-stdx/docs/reference/encoding/Hex.md): Hexadecimal text and bytes.
+  - [Json](/d4ario0-stdx/docs/reference/encoding/Json.md): Parse, validate and serialize JSON with typed failures.
+  - [Png](/d4ario0-stdx/docs/reference/encoding/Png.md): Encode pixels as PNG.
+  - [Toml](/d4ario0-stdx/docs/reference/encoding/Toml.md): Parse TOML 1.1 configuration tables and validate them with synchronous or asynchronous Standard Schemas.
+  - [Utf16](/d4ario0-stdx/docs/reference/encoding/Utf16.md): Encode strings as UTF-16 bytes, little- or big-endian, and decode bytes back to text.
+  - [Utf8](/d4ario0-stdx/docs/reference/encoding/Utf8.md): Convert between strings and UTF-8 bytes.
+  - [Xml](/d4ario0-stdx/docs/reference/encoding/Xml.md): Parse XML 1.0 into a tree, stream events or matching elements, validate against a schema and write Canonical XML 1.0.
+  - [Yaml](/d4ario0-stdx/docs/reference/encoding/Yaml.md): Parse, validate and print YAML configuration files as single documents or multi-document streams.
+
+- **HTTP**
+- [Making HTTP Requests](/d4ario0-stdx/docs/http-requests.md): Fetch JSON with typed failures, validate responses, define named routes and handle cookies.
+- HTTP reference
+  - [Cookies](/d4ario0-stdx/docs/reference/http/Cookies.md): Read request cookies and write response cookies through a `CookieJar`.
+  - [Fetch](/d4ario0-stdx/docs/reference/http/Fetch.md): Native `fetch` that returns errors as values.
+  - [FormData](/d4ario0-stdx/docs/reference/http/FormData.md): Work with the platform's `FormData` as immutable values.
+  - [HttpBody](/d4ario0-stdx/docs/reference/http/HttpBody.md): Read a `Request` or `Response` as text, bytes, form data or JSON, validate JSON against a schema or stream byte chunks.
+  - [HttpClient](/d4ario0-stdx/docs/reference/http/HttpClient.md): Named routes on a base URL, built on `Fetch`.
+  - [HttpError](/d4ario0-stdx/docs/reference/http/HttpError.md): Every failure the HTTP modules can return, with groups to match them by.
+  - [HttpStatus](/d4ario0-stdx/docs/reference/http/HttpStatus.md): Use named HTTP status codes and convert responses to tagged errors for matching by `_tag`.
+  - [MediaType](/d4ario0-stdx/docs/reference/http/MediaType.md): Choose a MIME constant, parse a `Content-Type` header or check for JSON and XML media types.
+
+- **Crypto**
+- [Cryptography](/d4ario0-stdx/docs/crypto.md): Choose a crypto module, encrypt a message, verify a signature and store passwords with Web Crypto.
+- Crypto reference
+  - [Aead](/d4ario0-stdx/docs/reference/crypto/Aead.md): Authenticated encryption with AES-GCM: it hides the message and detects any change to it.
+  - [Cipher](/d4ario0-stdx/docs/reference/crypto/Cipher.md): Unauthenticated AES-CTR and AES-CBC for protocol compatibility.
+  - [CryptoError](/d4ario0-stdx/docs/reference/crypto/CryptoError.md): Shared errors for cryptographic operations.
+  - [Hash](/d4ario0-stdx/docs/reference/crypto/Hash.md): One-shot SHA-2 digests on Web Crypto, plus SHA-1 for formats that still require it.
+  - [Kdf](/d4ario0-stdx/docs/reference/crypto/Kdf.md): Derive key bytes from a secret with HKDF or PBKDF2.
+  - [KeyAgreement](/d4ario0-stdx/docs/reference/crypto/KeyAgreement.md): Establish a shared secret between two parties with X25519 (the default) or ECDH on P-256.
+  - [KeyFormat](/d4ario0-stdx/docs/reference/crypto/KeyFormat.md): Import and export native `CryptoKey`s in the formats other systems use: `raw` bytes, `spki` public keys, `pkcs8` private keys, `jwk`, and `pem`.
+  - [KeyWrap](/d4ario0-stdx/docs/reference/crypto/KeyWrap.md): Wrap a key so it can be stored or sent: AES-KW with a symmetric wrapping key, or RSA-OAEP with SHA-256 and a key pair (wrap with the public key, unwrap with the private key).
+  - [Mac](/d4ario0-stdx/docs/reference/crypto/Mac.md): Message authentication codes with HMAC over SHA-2.
+  - [Password](/d4ario0-stdx/docs/reference/crypto/Password.md): Store and check passwords as salted PBKDF2-SHA-256 records.
+  - [SecureRandom](/d4ario0-stdx/docs/reference/crypto/SecureRandom.md): Secure randomness from Web Crypto.
+  - [Signature](/d4ario0-stdx/docs/reference/crypto/Signature.md): Sign and verify UTF-8 text or bytes with Ed25519, ECDSA, RSA-PSS or RSASSA-PKCS1-v1_5.
+  - [WebCrypto](/d4ario0-stdx/docs/reference/crypto/WebCrypto.md): Find the platform's Web Crypto provider.
+
+- **Async**
+- [Retries and Schedules](/d4ario0-stdx/docs/retrying-and-scheduling.md): Retry a failing operation with a policy, compute recurring times with Cron and fire them with Alarm.
+- [Limiting Concurrency and Caching](/d4ario0-stdx/docs/concurrency-and-caching.md): Bound parallel work with semaphores and queues, share a result with a deferred and cache with expiry.
+- Async reference
+  - [Alarm](/d4ario0-stdx/docs/reference/async/Alarm.md): One pending deadline, delivered to a handler.
+  - [Clock](/d4ario0-stdx/docs/reference/async/Clock.md): Time as a value you can swap.
+  - [Cron](/d4ario0-stdx/docs/reference/async/Cron.md): Parse calendar schedules, test instants and find previous or upcoming occurrences.
+  - [Deferred](/d4ario0-stdx/docs/reference/async/Deferred.md): Coordinate asynchronous work with a value that can be completed once.
+  - [Queue](/d4ario0-stdx/docs/reference/async/Queue.md): Offer and take items in first-in, first-out order, individually or in batches.
+  - [Schedule](/d4ario0-stdx/docs/reference/async/Schedule.md): Retry operations that return a `Result` or a promise of one.
+  - [Semaphore](/d4ario0-stdx/docs/reference/async/Semaphore.md): Limit how much work runs at once.
+
+- **Streams**
+- [Working with Streams](/d4ario0-stdx/docs/streams.md): Read files and responses as lines, stop early, batch items and handle per-item errors.
+- Streams reference
+  - [AsyncIter](/d4ario0-stdx/docs/reference/stream/AsyncIter.md): Transform, combine and collect synchronous or asynchronous sources, including readable streams.
+  - [Iter](/d4ario0-stdx/docs/reference/stream/Iter.md): Batch, deduplicate and pair synchronous iterables or transform and collect streams of Results.
+  - [TextStream](/d4ario0-stdx/docs/reference/stream/TextStream.md): Turn byte streams into lines.
+
+- **Logging**
+- [Logging](/d4ario0-stdx/docs/logging.md): Log with one call, configure level and format once, take a named logger per module, and keep secrets out of output.
+- Logging reference
+  - [Formatter](/d4ario0-stdx/docs/reference/logging/Formatter.md): Turn a record into output without writing it.
+  - [LogRecord](/d4ario0-stdx/docs/reference/logging/LogRecord.md): The unit that moves through the logging pipeline.
+  - [Logger](/d4ario0-stdx/docs/reference/logging/Logger.md): Log messages with fields.
+  - [Redactable](/d4ario0-stdx/docs/reference/logging/Redactable.md): Let a type decide what appears in logs.
+  - [Redacted](/d4ario0-stdx/docs/reference/logging/Redacted.md): Wrap a secret so string, JSON and console output show `REDACTED` instead of the value.
+  - [Sink](/d4ario0-stdx/docs/reference/logging/Sink.md): Send records somewhere.
+
+- **Math and time**
+- [Exact Numbers](/d4ario0-stdx/docs/exact-numbers.md): Compute with decimals and fractions without rounding errors.
+- [Dates and Time Zones](/d4ario0-stdx/docs/dates-and-time-zones.md): Parse dates and times with typed errors, show one moment in several cities, schedule a local time and handle daylight-saving changes.
+- Math reference
+  - [BigDecimal](/d4ario0-stdx/docs/reference/math/BigDecimal.md): Parse decimal text, add, subtract and multiply exactly, or divide to a chosen precision.
+  - [IntegerMath](/d4ario0-stdx/docs/reference/math/IntegerMath.md): Count combinations, factor integers, compute modular powers and divide whole units fairly.
+  - [MathError](/d4ario0-stdx/docs/reference/math/MathError.md): The one error of the `Math` modules.
+  - [Rational](/d4ario0-stdx/docs/reference/math/Rational.md): Parse, add, multiply and compare fractions without rounding.
+  - [Stats](/d4ario0-stdx/docs/reference/math/Stats.md): Measure spread, find percentiles and modes, or compare two series with covariance and correlation.
+
+- **Network**
+- [IP Addresses and Hosts](/d4ario0-stdx/docs/network-addresses.md): Parse, format and compare addresses, test CIDR membership and read host:port pairs.
+- Network reference
+  - [AddressResolver](/d4ario0-stdx/docs/reference/net/AddressResolver.md): Turn an endpoint into connectable socket addresses.
+  - [Dns](/d4ario0-stdx/docs/reference/net/Dns.md): The DNS port: record types, the `Dns` interface that adapters implement, and `DnsError`.
+  - [Host](/d4ario0-stdx/docs/reference/net/Host.md): Parse and format host names and `host:port` endpoints as plain data.
+  - [Ip](/d4ario0-stdx/docs/reference/net/Ip.md): Parse, format and compare IPv4 and IPv6 addresses, convert network masks and test CIDR membership.
+  - [IpInterface](/d4ario0-stdx/docs/reference/net/IpInterface.md): An address together with its prefix, as an interface is written: `192.0.2.5/24`.
+  - [NetError](/d4ario0-stdx/docs/reference/net/NetError.md): The one error of the `Net` modules (`Ip`, `IpInterface`, `Host`).
+
+- **Collections and utilities**
+- [Collections, Strings and Numbers](/d4ario0-stdx/docs/collections.md): Group, partition and sort arrays, update maps, sets and records, and parse, pad and round values without mutating anything.
+- [Trie, Graph and Priority Queue](/d4ario0-stdx/docs/data-structures.md): Match routes by prefix, find the cheapest path or a task order, and take items by priority, all as immutable values.
+- Collections and values reference
+  - [Arr](/d4ario0-stdx/docs/reference/collections/Arr.md): Filter, partition, group, sort and batch dense arrays without mutating them.
+  - [BigInt](/d4ario0-stdx/docs/reference/collections/BigInt.md): Integer helpers for `bigint`: absolute value, greatest common divisor, least common multiple, powers of ten and division with an explicit rounding mode.
+  - [Bytes](/d4ario0-stdx/docs/reference/collections/Bytes.md): Generate, concatenate, slice, compare and search byte arrays, and read `Blob`s into bytes.
+  - [Graph](/d4ario0-stdx/docs/reference/collections/Graph.md): Build immutable weighted graphs for routes and dependencies.
+  - [Map](/d4ario0-stdx/docs/reference/collections/Map.md): Look up, update, transform and combine maps without mutating the input.
+  - [Num](/d4ario0-stdx/docs/reference/collections/Num.md): Parse and format numbers, check arithmetic, round values and compute statistics.
+  - [Obj](/d4ario0-stdx/docs/reference/collections/Obj.md): Shallow operations on plain data records: reading keys, building objects, copying with changes, and transforming values or keys.
+  - [PriorityQueue](/d4ario0-stdx/docs/reference/collections/PriorityQueue.md): Insert, inspect and remove items from an immutable priority queue.
+  - [Random](/d4ario0-stdx/docs/reference/collections/Random.md): Random numbers, choices and shuffles.
+  - [Set](/d4ario0-stdx/docs/reference/collections/Set.md): Test membership, update sets and compute unions, intersections and differences without mutating the input.
+  - [Str](/d4ario0-stdx/docs/reference/collections/Str.md): String utilities for predicates, lookups, search, trimming, padding, splitting and truncation.
+  - [Trie](/d4ario0-stdx/docs/reference/collections/Trie.md): Store values by string key in an immutable trie.
+- Utilities reference
+  - [Cache](/d4ario0-stdx/docs/reference/utilities/Cache.md): Store values in a bounded least-recently-used cache.
+  - [Checksum](/d4ario0-stdx/docs/reference/utilities/Checksum.md): Non-cryptographic checksums for catching accidental corruption, the kind file formats embed (PNG chunks, gzip, ZIP).
+  - [Compression](/d4ario0-stdx/docs/reference/utilities/Compression.md): Compress and decompress bytes with gzip, zlib (`deflate`) or raw DEFLATE, using the platform `CompressionStream`.
+  - [Console](/d4ario0-stdx/docs/reference/utilities/Console.md): Write console output, count events and scope groups and timers.
+  - [DateTime](/d4ario0-stdx/docs/reference/utilities/DateTime.md): Parse text into standard `Temporal` values, with a typed error instead of a thrown `RangeError`.
+  - [FileSystem](/d4ario0-stdx/docs/reference/utilities/FileSystem.md): The file system port: the `FileSystem` interface that runtime adapters implement, `FileSystemError`, helpers that work over any adapter, and an in-memory adapter.
+  - [Testing](/d4ario0-stdx/docs/reference/utilities/Testing.md): Assertions for `Result` values, for any test runner that reports thrown errors (Vitest, `node:test`, Bun, Deno).
+  - [Url](/d4ario0-stdx/docs/reference/utilities/Url.md): Parse URLs, join paths, compare origins, edit query parameters without mutation and convert `file:` URLs to and from native paths.
+
+- **Runtimes**
+- [Reading and Writing Files](/d4ario0-stdx/docs/files.md): Use one file system interface in memory, on Node or on another backend.
+- [Using Browser APIs](/d4ario0-stdx/docs/browser.md): Camera, clipboard, geolocation, permissions and printing with failures as values.
+- Browser adapters reference
+  - [Camera](/d4ario0-stdx/docs/reference/browser/Camera.md): Open a camera into a `<video>` element with failures as values.
+  - [Clipboard](/d4ario0-stdx/docs/reference/browser/Clipboard.md): The async Clipboard API (`navigator.clipboard`) with failures as values.
+  - [Geolocation](/d4ario0-stdx/docs/reference/browser/Geolocation.md): The Geolocation API (`navigator.geolocation`) with failures as values.
+  - [Permissions](/d4ario0-stdx/docs/reference/browser/Permissions.md): The Permissions API (`navigator.permissions`) with failures as values.
+  - [Print](/d4ario0-stdx/docs/reference/browser/Print.md): Open the print dialog for the page or a single element, and observe print events.
+- Node adapters reference
+  - [FileSystem](/d4ario0-stdx/docs/reference/node/FileSystem.md): The Node implementation of the `@d4ario0/stdx` `FileSystem` port, on `node:fs/promises`.
+  - [LogContext](/d4ario0-stdx/docs/reference/node/LogContext.md): Log fields scoped to a call and everything it awaits, such as a request id, on `AsyncLocalStorage`.
+  - [NodeCrypto](/d4ario0-stdx/docs/reference/node/NodeCrypto.md): Hash data, authenticate messages, derive keys, encrypt and sign with `node:crypto`.
+  - [NodeCrypto.Cipher](/d4ario0-stdx/docs/reference/node/NodeCrypto-Cipher.md): Block and authenticated ciphers on `node:crypto`: AES-CBC (PKCS#7 padding) and AES-GCM or ChaCha20-Poly1305 AEAD.
+  - [NodeCrypto.Hash](/d4ario0-stdx/docs/reference/node/NodeCrypto-Hash.md): Synchronous digests on `node:crypto`, with a wider set than Web Crypto: SHA-1, SHA-256, SHA-384, SHA-512, SHA3-256, SHA3-512, MD5 and RIPEMD-160.
+  - [NodeCrypto.Kdf](/d4ario0-stdx/docs/reference/node/NodeCrypto-Kdf.md): Synchronous key derivation on `node:crypto`: `hkdf` expands key material that is already random, `pbkdf2` and `scrypt` stretch a low-entropy password.
+  - [NodeCrypto.Mac](/d4ario0-stdx/docs/reference/node/NodeCrypto-Mac.md): HMAC on `node:crypto`, synchronous.
+  - [NodeCrypto.Rsa](/d4ario0-stdx/docs/reference/node/NodeCrypto-Rsa.md): RSA keys, signatures and OAEP encryption on `node:crypto`, including the legacy RSA-SHA1 and OAEP-SHA1 that older systems still require.
+
+- **Unstable**
+- [Caching and Storage Ports](/d4ario0-stdx/docs/caching-and-storage.md): Implement key-value, blob and rate-limit adapters, build typed keys and cache loaders with cache-aside.
+- Unstable reference
+  - [MemoryRateLimitAdapter](/d4ario0-stdx/docs/reference/unstable/MemoryRateLimitAdapter.md): In-process adapter for `RateLimiter.make`, for tests and single-process servers.
+  - [RateLimiter](/d4ario0-stdx/docs/reference/unstable/RateLimiter.md): Decide whether a key may proceed, over a decision callback an adapter injects.
+
+  - **Email**
+  - [EmailAddress](/d4ario0-stdx/docs/reference/unstable/EmailAddress.md): Parse and format mailbox addresses: `ada@example.com`, `Ada Lovelace <ada@example.com>` or `{ email, name }`.
+  - [EmailClient](/d4ario0-stdx/docs/reference/unstable/EmailClient.md): Send email over callbacks an adapter injects (Cloudflare Email Service, an HTTP provider, SMTP).
+  - [EmailError](/d4ario0-stdx/docs/reference/unstable/EmailError.md): The errors of the email modules, each a tagged class with an `Email.` tag: - `InvalidEmailAddressError`: an address that `EmailAddress.parse` rejected.
+  - [EmailMessage](/d4ario0-stdx/docs/reference/unstable/EmailMessage.md): Validate and normalize an outgoing email before any adapter sees it.
+  - [MemoryEmailAdapter](/d4ario0-stdx/docs/reference/unstable/MemoryEmailAdapter.md): In-process adapter for `EmailClient.make` that records messages instead of sending them, for tests and local development.
+
+  - **Integrations**
+  - [Kysely](/d4ario0-stdx/docs/reference/unstable/Kysely.md): Run Kysely queries as `Result`s.
+
+  - **Storage**
+  - [BlobStorage](/d4ario0-stdx/docs/reference/unstable/BlobStorage.md): Store binary objects by key with content type and metadata, over callbacks an adapter injects (S3, Cloudflare R2, a filesystem).
+  - [CacheAside](/d4ario0-stdx/docs/reference/unstable/CacheAside.md): Read through a `KeyValueStore`: return the cached value, or run a loader and cache its result.
+  - [CacheCodec](/d4ario0-stdx/docs/reference/unstable/CacheCodec.md): Convert cached values to and from what a store holds.
+  - [Key](/d4ario0-stdx/docs/reference/unstable/Key.md): Build storage keys from `[namespace, name, ...segments]` tuples that carry their value type and default TTL.
+  - [KeyValueStore](/d4ario0-stdx/docs/reference/unstable/KeyValueStore.md): Read, write and delete string values by key with optional expiry, over callbacks an adapter injects.
+  - [MemoryAdapter](/d4ario0-stdx/docs/reference/unstable/MemoryAdapter.md): In-process adapter for `KeyValueStore.make`, for tests and single-instance defaults.
+  - [MemoryBlobAdapter](/d4ario0-stdx/docs/reference/unstable/MemoryBlobAdapter.md): In-process adapter for `BlobStorage.make`, for tests and single-instance defaults.
+  - [PersistenceError](/d4ario0-stdx/docs/reference/unstable/PersistenceError.md): The errors of the storage and caching modules, each a tagged class with a `Persistence.` tag: - `CacheStoreError`: a store adapter threw or rejected; `cause` holds the original exception.
+  - [TypedCache](/d4ario0-stdx/docs/reference/unstable/TypedCache.md): Cache a declared slice of keys with per-group TTLs.
+
+- **Concepts**
+- [@d4ario0/stdx and Effect](/d4ario0-stdx/docs/effect.md): How @d4ario0/stdx compares with Effect, what each is good at, and how to use both in one codebase.
+- [Imports and Subpaths](/d4ario0-stdx/docs/imports.md): Where each export comes from, and what never comes from the root.
+- [Runtime Support](/d4ario0-stdx/docs/runtime-support.md): Supported Node, Workers, browser and Deno versions, and how Temporal is chosen.
+- [API reference](/d4ario0-stdx/docs/reference.md): Every module of @d4ario0/stdx with its exports, signatures and examples.

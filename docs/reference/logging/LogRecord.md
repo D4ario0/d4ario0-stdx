@@ -1,0 +1,78 @@
+# LogRecord (/d4ario0-stdx/docs/reference/logging/LogRecord)
+
+The unit that moves through the logging pipeline. A record holds a message, a severity (`logLevel`), a
+category path, a context object and a timestamp. Loggers create them and filters, formatters and sinks read
+them. `LogRecord.make` builds one directly, which is mostly useful in tests of a custom sink or formatter.
+
+## Import [#import]
+
+```ts
+import { Log } from "@d4ario0/stdx"; // used as Log.LogRecord
+// or from the folder subpath
+import { LogRecord } from "@d4ario0/stdx/Logging";
+```
+
+## Example [#example]
+
+```ts twoslash
+import { Log } from "@d4ario0/stdx";
+
+const record = Log.LogRecord.make({ message: "Ready", logLevel: "info" });
+record.category; // []
+```
+
+## Functions [#functions]
+
+### `make` [#make]
+
+```ts
+function make<M>(entry: Options<M>): LogRecord<M>
+```
+
+Capture the time and copy the category and context. Payloads remain by reference.
+
+## Interfaces [#interfaces]
+
+### `Options` [#options]
+
+```ts
+interface Options<Message = unknown>
+```
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `readonly message` | `Message` | Payload passed to formatters without string coercion. |
+| `readonly logLevel` | `Severity` |  |
+| `readonly date?` | `Date \| undefined` | Event time. Defaults to the current time when formatting. |
+| `readonly cause?` | `unknown` | Optional error or other diagnostic value. |
+| `readonly fields?` | `Readonly<Record<string, unknown>> \| undefined` | Context fields, such as service and request identifiers. |
+| `readonly category?` | `readonly string[] \| undefined` | Hierarchical source path, from the application to the component. |
+
+One entry.
+
+### `LogRecord` [#logrecord]
+
+```ts
+interface LogRecord<Message = unknown>
+```
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `readonly date` | `Date` | Event time. Defaults to the current time when formatting. |
+| `readonly category` | `readonly string[]` | Hierarchical source path, from the application to the component. |
+| `readonly fields` | `Readonly<Record<string, unknown>>` | Context fields, such as service and request identifiers. |
+| `readonly message` | `Message` | Payload passed to formatters without string coercion. |
+| `readonly logLevel` | `Severity` |  |
+| `readonly cause?` | `unknown` | Optional error or other diagnostic value. |
+
+A complete event with a timestamp, category path and context.
+
+## Types [#types]
+
+### `Fields` [#fields]
+
+```ts
+type Fields = Readonly<Record<string, unknown>>;
+```
+
+Context values keyed by field name.

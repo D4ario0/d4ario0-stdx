@@ -1,0 +1,165 @@
+# Redacted (/d4ario0-stdx/docs/reference/logging/Redacted)
+
+Wrap a secret so string, JSON and console output show `REDACTED` instead of the value.
+Create one with `make`, read it back at a trusted boundary with `value` and drop
+it with `wipe`.
+
+This reduces accidental leaks in logs and diagnostics. It is not protection against code that
+can call `value`, and it does not erase copies of the original value held elsewhere.
+Reading a wiped value is a defect and raises a `Panic`.
+
+## Import [#import]
+
+```ts
+import { Redacted } from "@d4ario0/stdx";
+// or from the subpath
+import * as Redacted from "@d4ario0/stdx/Logging/Redacted";
+```
+
+## Example [#example]
+
+```ts twoslash
+import { Redacted } from "@d4ario0/stdx";
+
+const apiKey = Redacted.make("sk-123", { label: "api" });
+String(apiKey);               // "REDACTED:api"
+JSON.stringify({ apiKey });   // '{"apiKey":"REDACTED:api"}'
+Redacted.value(apiKey);       // "sk-123"
+```
+
+## Functions [#functions]
+
+### `isRedacted` [#isredacted]
+
+```ts
+function isRedacted(u: unknown): u is Redacted<unknown>
+```
+
+Whether a value was created by `make`.
+
+### `make` [#make]
+
+```ts
+function make<T>(value: T, options?: Options): Redacted<T>
+```
+
+Wrap a secret. With no options the output is `REDACTED`.
+
+| Parameter | Description |
+| --- | --- |
+| `options` | `label` names the secret in output, `placeholder` replaces the text. |
+
+**Example**
+
+```ts twoslash
+import { Redacted } from "@d4ario0/stdx";
+
+const password = Redacted.make("hunter2");
+`${password}`; // "REDACTED"
+```
+
+### `value` [#value]
+
+```ts
+function value<T>(self: Redacted<T>): T
+```
+
+Read the wrapped value. Call it only where the secret is actually needed.
+
+**Throws** \{
+
+### `reveal` [#reveal]
+
+```ts
+function reveal<T>(input: T | Redacted<T>): T
+```
+
+Read a value that may or may not be wrapped. For APIs that accept a secret either plain or
+as `Redacted`: unwrap it once, where the secret is actually used.
+
+| Parameter | Description |
+| --- | --- |
+| `input` | A plain value, or a `Redacted` holding one. |
+
+**Returns** The plain value.
+
+**Throws** \{
+
+**Example**
+
+```ts twoslash
+import { Redacted } from "@d4ario0/stdx";
+
+function login(password: string | Redacted.Redacted<string>) {
+  const plain = Redacted.reveal(password); // works for both
+}
+```
+
+### `wipe` [#wipe]
+
+```ts
+function wipe(self: Redacted<unknown>, options?: { readonly zero?: boolean; }): boolean
+```
+
+Drop the stored value so later `value` calls fail. With `zero: true`, a `Uint8Array` (or
+other typed array) value is also overwritten with zeros, which affects every reference to it.
+
+**Returns** `true` if this call wiped the value, `false` if it was already wiped.
+
+**Example**
+
+```ts twoslash
+import { Redacted } from "@d4ario0/stdx";
+
+const key = Redacted.make(new Uint8Array([1, 2, 3]));
+Redacted.wipe(key, { zero: true }); // true
+```
+
+### `isWiped` [#iswiped]
+
+```ts
+function isWiped(self: Redacted<unknown>): boolean
+```
+
+Whether a value has been wiped.
+
+### `equals` [#equals]
+
+```ts
+function equals<T>(a: Redacted<T>, b: Redacted<T>, isEqual?: (x: T, y: T) => boolean): boolean
+```
+
+Compare two secrets without revealing either at the call site. Strings and byte arrays use a
+constant-time comparison (see `Bytes.equalsConstantTime` for its limits), and other values use
+`isEqual`, which defaults to structural `Equal.equals`.
+
+**Throws** \{
+
+## Interfaces [#interfaces]
+
+### `Redacted` [#redacted]
+
+```ts
+interface Redacted<out T = string>
+```
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `readonly label` | `string \| undefined` | The label shown after the placeholder, if one was given. |
+| `toString` | `(): string` | The placeholder text, `REDACTED` unless overridden. |
+| `toJSON` | `(): string` |  |
+
+A wrapped secret. Its string, JSON and inspection output is the placeholder.
+
+### `Options` [#options]
+
+```ts
+interface Options
+```
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `readonly label?` | `string \| undefined` | Names the secret in output: `REDACTED:label`. |
+| `readonly placeholder?` | `string \| undefined` | Replaces the default `REDACTED` text. |
+
+Options for `make`.

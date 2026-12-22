@@ -1,0 +1,47 @@
+# LogContext (/d4ario0-stdx/docs/reference/node/LogContext)
+
+Log fields scoped to a call and everything it awaits, such as a request id, on
+`AsyncLocalStorage`. Connect it once with `Logger.configure({ context: NodeLogContext.current })`,
+then wrap each unit of work in `run`.
+
+Cloudflare Workers provide `node:async_hooks` with `nodejs_compat` (on by default from
+compatibility date 2026-08-04) or `nodejs_als`.
+
+## Import [#import]
+
+```ts
+import { LogContext } from "@d4ario0/stdx/Runtime/Node";
+```
+
+## Example [#example]
+
+```ts twoslash
+import { Logger } from "@d4ario0/stdx";
+import { NodeLogContext } from "@d4ario0/stdx/Runtime/Node";
+
+Logger.configure({ format: "json", context: NodeLogContext.current });
+await NodeLogContext.run({ requestId: "r1" }, async () => {
+  Logger.info("Loaded"); // {"timestamp":"…","level":"INFO","message":"Loaded","requestId":"r1"}
+});
+```
+
+## Functions [#functions]
+
+### `run` [#run]
+
+```ts
+function run<T>(fields: Fields, fn: () => T): T
+```
+
+Call `fn` with `fields` added to every message logged inside it, including after `await`.
+A nested call adds to the outer fields; on a clash the inner value wins.
+
+**Returns** What `fn` returns.
+
+### `current` [#current]
+
+```ts
+function current(): Fields | undefined
+```
+
+The fields in effect here, or `undefined` outside `run`. Pass it as `Logger.configure`'s `context`.

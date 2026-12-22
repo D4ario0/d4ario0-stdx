@@ -1,0 +1,70 @@
+# CryptoError (/d4ario0-stdx/docs/reference/crypto/CryptoError)
+
+Shared errors for cryptographic operations. Inspect `reason._tag` to handle
+a failure, and use `operation` to identify the call that failed.
+
+## Import [#import]
+
+```ts
+import { Crypto } from "@d4ario0/stdx"; // used as Crypto.CryptoError
+// or from the folder subpath
+import { CryptoError } from "@d4ario0/stdx/Crypto";
+```
+
+## Example [#example]
+
+```ts twoslash
+import { Aead, isCryptoError } from "@d4ario0/stdx/Crypto";
+
+const key = await Aead.key(new Uint8Array(3));
+if (!key.ok && isCryptoError(key.error)) console.warn(key.error.operation); // "Aead.key"
+```
+
+## Functions [#functions]
+
+### `isCryptoError` [#iscryptoerror]
+
+```ts
+function isCryptoError(v: unknown): v is CryptoError
+```
+
+Check for a Modus crypto error.
+
+## Classes [#classes]
+
+### `CryptoError` [#cryptoerror]
+
+```ts
+class CryptoError extends TaggedError("Crypto.CryptoError")<{
+  operation: string;
+  message: string;
+  /** The category, when this library detected the failure itself. Provider failures are classified from `cause`. */
+  kind?: Reason;
+  cause?: unknown;
+}>
+new (props: { operation: string; message: string; kind?: Reason; cause?: unknown; })
+```
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `_tag` | `"Crypto.CryptoError"` | The discriminant for `match`. |
+| `message` | `string` | A description of the failure. |
+| `reason` | `{ readonly _tag: Reason; }` | The stable category of this failure. Provider exceptions are classified by name, never by message. |
+| `operation` | `string` |  |
+| `kind?` | `Reason \| undefined` | The category, when this library detected the failure itself. Provider failures are classified from `cause`. |
+| `kind?` | `Reason \| undefined` | The category, when this library detected the failure itself. Provider failures are classified from `cause`. |
+| `cause?` | `unknown` |  |
+
+A failed operation, including its original exception when available.
+
+## Types [#types]
+
+### `Reason` [#reason]
+
+```ts
+type Reason =
+  | "InvalidArgument" | "InvalidKey" | "UnsupportedAlgorithm" | "ProviderUnavailable"
+  | "IntegrityFailed" | "InvalidCertificate" | "DecryptionFailed" | "UnwrapFailed" | "InvalidPasswordHash" | "ProviderError";
+```
+
+Stable failure categories independent of the provider's exception messages.
